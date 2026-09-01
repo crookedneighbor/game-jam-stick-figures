@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://d3o57t4yqjqqu"]
+
+[ext_resource type="Script" uid="uid://d12lynnce7n5b" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://px5mdohiva4s" path="res://assets/sprites/alphaBG_tileset.png" id="2_g1dw6"]
+[ext_resource type="PackedScene" uid="uid://bdqu15qr11b24" path="res://player/player_state_machine.tscn" id="3_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://bypswdwtfslcm" path="res://player/player_state.tscn" id="4_boad6"]
+[ext_resource type="Script" uid="uid://8kw3evnrwe6" path="res://player/player_idle_state.gd" id="5_rgyib"]
+[ext_resource type="Script" uid="uid://dn2mbfct6isjx" path="res://player/player_walk_state.gd" id="6_hg6s5"]
+[ext_resource type="Script" uid="uid://cweqtck46k10f" path="res://player/player_jump_state.gd" id="7_8t03j"]
+[ext_resource type="Script" uid="uid://bwuxhg5qp3jgj" path="res://player/player_fall_state.gd" id="8_rgyib"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yuy2b"]
+radius = 4.0
+
+[sub_resource type="Animation" id="Animation_g1dw6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_rkbax"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qjkh3"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_yw30f"]
+resource_name = "walk"
+length = 0.2
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g1dw6"]
+_data = {
+&"RESET": SubResource("Animation_g1dw6"),
+&"idle": SubResource("Animation_rkbax"),
+&"jump": SubResource("Animation_qjkh3"),
+&"walk": SubResource("Animation_yw30f")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=420091390]
+collision_layer = 2
+script = ExtResource("1_rkbax")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1435245355]
+position = Vector2(0, -4)
+texture = ExtResource("2_g1dw6")
+hframes = 8
+vframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=580287514]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_yuy2b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=493949895]
+zoom = Vector2(2, 2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1652146495]
+libraries/ = SubResource("AnimationLibrary_g1dw6")
+
+[node name="PlayerStateMachine" parent="." unique_id=891696820 instance=ExtResource("3_qjkh3")]
+
+[node name="PlayerIdleState" parent="PlayerStateMachine" unique_id=1979972944 instance=ExtResource("4_boad6")]
+script = ExtResource("5_rgyib")
+
+[node name="PlayerWalkState" parent="PlayerStateMachine" unique_id=1852148 instance=ExtResource("4_boad6")]
+script = ExtResource("6_hg6s5")
+
+[node name="PlayerJumpState" parent="PlayerStateMachine" unique_id=1400672596 instance=ExtResource("4_boad6")]
+script = ExtResource("7_8t03j")
+
+[node name="PlayerFallState" parent="PlayerStateMachine" unique_id=2079941924 instance=ExtResource("4_boad6")]
+script = ExtResource("8_rgyib")

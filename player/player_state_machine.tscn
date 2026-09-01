@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bdqu15qr11b24"]
+
+[ext_resource type="Script" uid="uid://c2agn2i8fatnf" path="res://player/player_state_machine.gd" id="1_671j3"]
+
+[node name="PlayerStateMachine" type="Node" unique_id=891696820]
+script = ExtResource("1_671j3")
