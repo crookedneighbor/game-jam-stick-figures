@@ -1,6 +1,6 @@
 class_name PlayerWalkState extends PlayerState
 
-const SPEED := 100.0
+const ACCELERATION = 500.0
 
 @onready var idle_state: PlayerIdleState = $"../PlayerIdleState"
 @onready var jump_state: PlayerJumpState = $"../PlayerJumpState"
@@ -24,6 +24,7 @@ func physics_process(_delta: float) -> PlayerState:
 	if not player.direction:
 		return idle_state
 	
-	player.velocity.x = player.direction * SPEED
+
+	player.velocity.x = move_toward(player.velocity.x, player.direction * player.get_speed(), ACCELERATION * _delta)
 	
 	return null

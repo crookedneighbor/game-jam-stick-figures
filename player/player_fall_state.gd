@@ -1,7 +1,6 @@
 class_name PlayerFallState extends PlayerState
 
-const SPEED := 100
-const JUMP_VELOCITY := -200.0
+const ACCELERATION := 400.00
 
 @onready var idle_state: PlayerIdleState = $"../PlayerIdleState"
 
@@ -22,5 +21,5 @@ func physics_process(delta: float) -> PlayerState:
 	if player.velocity.y > 0:
 		player.update_animation("fall")
 	
-	player.velocity.x = player.direction * SPEED
+	player.velocity.x = move_toward(player.velocity.x, player.direction * player.MAX_RUNNING_SPEED, ACCELERATION * delta)
 	return null
