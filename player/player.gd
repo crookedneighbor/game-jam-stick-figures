@@ -22,7 +22,7 @@ func _physics_process(_delta: float) -> void:
 		coyote_timer.start()
 
 func trying_to_jump() -> bool:
-	return Input.is_action_just_pressed("ui_accept") and (is_on_floor() or coyote_timer.time_left > 0)
+	return Input.is_action_just_pressed("jump") and (is_on_floor() or coyote_timer.time_left > 0)
 
 func get_speed() -> float:
 	if is_running:
@@ -30,7 +30,7 @@ func get_speed() -> float:
 	return MAX_WALKING_SPEED
 
 func update_direction() -> void:
-	direction = Input.get_axis("ui_left", "ui_right")
+	direction = Input.get_axis("left", "right")
 	sprite.flip_h = direction == -1.0
 
 func update_animation(name: String) -> bool:
