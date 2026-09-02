@@ -21,11 +21,9 @@ func physics_process(_delta: float) -> PlayerState:
 	if player.trying_to_jump():
 		return jump_state
 
-	var direction := player.get_direction()
-	if not direction:
+	if not player.direction:
 		return idle_state
 	
-	player.sprite.flip_h = direction == -1.0
-	player.velocity.x = direction * SPEED
+	player.velocity.x = player.direction * SPEED
 	
 	return null

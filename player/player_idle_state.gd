@@ -22,8 +22,7 @@ func physics_process(_delta: float) -> PlayerState:
 	if player.trying_to_jump():
 		return jump_state
 
-	var direction := player.get_direction()
-	if direction:
+	if player.direction:
 		return walk_state
 	
 	player.velocity.x = move_toward(player.velocity.x, 0, SPEED)

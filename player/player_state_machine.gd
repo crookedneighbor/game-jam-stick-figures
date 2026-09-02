@@ -18,6 +18,7 @@ func _process(delta: float) -> void:
 	_update_state(current_state.process(delta))
 
 func _physics_process(delta: float) -> void:
+	player.update_direction()
 	_update_state(current_state.physics_process(delta))
 
 func _update_state(new_state: PlayerState) -> void:
