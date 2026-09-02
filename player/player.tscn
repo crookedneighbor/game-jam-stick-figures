@@ -103,6 +103,7 @@ collision_layer = 2
 script = ExtResource("1_rkbax")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1435245355]
+modulate = Color(4.235506e-06, 0.82052606, 0.82173127, 1)
 position = Vector2(0, -4)
 texture = ExtResource("2_g1dw6")
 hframes = 8
