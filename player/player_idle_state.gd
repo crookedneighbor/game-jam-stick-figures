@@ -15,7 +15,7 @@ func on_exit() -> void:
 func process(_delta: float) -> PlayerState:
 	return null
 
-func physics_process(_delta: float) -> PlayerState:
+func physics_process(delta: float) -> PlayerState:
 	if not player.is_on_floor():
 		return fall_state
 
@@ -25,5 +25,5 @@ func physics_process(_delta: float) -> PlayerState:
 	if player.direction:
 		return walk_state
 	
-	player.velocity.x = move_toward(player.velocity.x, 0, DECELERATION * _delta)
+	player.velocity.x = move_toward(player.velocity.x, 0, DECELERATION * delta)
 	return null

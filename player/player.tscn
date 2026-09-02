@@ -118,6 +118,10 @@ zoom = Vector2(2, 2)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1652146495]
 libraries/ = SubResource("AnimationLibrary_g1dw6")
 
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=2068459723]
+wait_time = 0.15
+one_shot = true
+
 [node name="PlayerStateMachine" parent="." unique_id=891696820 instance=ExtResource("3_qjkh3")]
 
 [node name="PlayerIdleState" parent="PlayerStateMachine" unique_id=1979972944 instance=ExtResource("4_boad6")]
