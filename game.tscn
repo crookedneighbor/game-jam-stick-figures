@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://px5mdohiva4s" path="res://assets/sprites/alphaBG_tileset.png" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://d3o57t4yqjqqu" path="res://player/player.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://bhvi3d4lxhbwl" path="res://props/key.tscn" id="3_feb5d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_80nbo")
@@ -122,4 +123,7 @@ tile_map_data = PackedByteArray("AAAAAA8AAAACAAMAAAABAA8AAAAEAAEAAAACAA8AAAAEAAE
 tile_set = SubResource("TileSet_yuy2b")
 
 [node name="Player" parent="." unique_id=420091390 instance=ExtResource("2_e2o6t")]
-position = Vector2(31, 106)
+position = Vector2(45, 193)
+
+[node name="Key" parent="." unique_id=667340427 instance=ExtResource("3_feb5d")]
+position = Vector2(27, 188)
