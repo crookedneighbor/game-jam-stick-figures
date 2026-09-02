@@ -18,12 +18,10 @@ func physics_process(_delta: float) -> PlayerState:
 	if not player.is_on_floor():
 		return idle_state
 		
-	if Input.is_action_just_pressed("ui_accept") and player.is_on_floor():
+	if player.trying_to_jump():
 		return jump_state
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
+	var direction := player.get_direction()
 	if not direction:
 		return idle_state
 	

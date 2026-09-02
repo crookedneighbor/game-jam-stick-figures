@@ -21,6 +21,12 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+func trying_to_jump() -> bool:
+	return Input.is_action_just_pressed("ui_accept") and is_on_floor()
+
+func get_direction() -> float:
+	return Input.get_axis("ui_left", "ui_right")
+
 func update_animation(name: String) -> bool:
 	if name == current_animation:
 		return false

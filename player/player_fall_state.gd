@@ -20,7 +20,7 @@ func physics_process(delta: float) -> PlayerState:
 		
 	player.velocity += player.get_gravity() * delta
 
-	var direction := Input.get_axis("ui_left", "ui_right")
+	var direction := player.get_direction()
 	player.sprite.flip_h = direction == -1.0
 	player.velocity.x = direction * SPEED
 	return null
