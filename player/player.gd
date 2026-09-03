@@ -52,22 +52,20 @@ func can_grab() -> bool:
 	return current_collider and not holding
 
 func can_throw() -> bool:
-	return !!holding
+	return holding is Prop
 
 func grab(node: Prop) -> void:
-	holding = node
+	node.pickup_complete.connect(_on_pickup_complete)
 	node.pick_up(grabber)
 
 func throw() -> void:
-	if holding is not Prop:
-		return
+	if holding is not Prop: return
 	
 	holding.throw(last_direction)
 	holding = null
 
 func get_speed() -> float:
-	if is_running:
-		return MAX_RUNNING_SPEED
+	if is_running: return MAX_RUNNING_SPEED
 	return MAX_WALKING_SPEED
 
 func update_direction() -> void:
@@ -91,3 +89,7 @@ func _update_current_collider() -> void:
 			return
 
 	current_collider = null
+
+func _on_pickup_complete(node: Prop) -> void:
+	holding = node
+	holding.pickup_complete.disconnect(_on_pickup_complete)

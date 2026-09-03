@@ -3,6 +3,8 @@ class_name Prop extends RigidBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var sprite: Sprite2D = $Sprite2D
 
+signal pickup_complete
+
 func pick_up(new_parent: Node2D) -> void:
 	self.reparent(new_parent)
 	collision_shape.disabled = true
@@ -11,8 +13,11 @@ func pick_up(new_parent: Node2D) -> void:
 	var above_player := Vector2(0, -1)
 	var tween := create_tween()
 	tween.tween_property(self, "position", above_player, 0.25)
-	
+
 	sprite.flip_v = true
+
+	await tween.finished
+	pickup_complete.emit(self)
 
 func throw(direction: float) -> void:
 	reparent(get_tree().root)
@@ -22,8 +27,8 @@ func throw(direction: float) -> void:
 	gravity_scale = 1
 	
 	var x_pos := global_position.x + 100
-	if direction == -1:
-		x_pos *= -1
+	# throw the other direction when facing that way
+	if direction == -1: x_pos *= -1
 	
 	var target_position := Vector2(x_pos, global_position.y - 500)
 	var impulse := target_position.normalized() * 200
