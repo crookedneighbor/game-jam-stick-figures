@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://bhvi3d4lxhbwl"]
 
+[ext_resource type="Script" uid="uid://b1lnbwaybqq8x" path="res://props/prop.gd" id="1_ef0qq"]
 [ext_resource type="Texture2D" uid="uid://px5mdohiva4s" path="res://assets/sprites/alphaBG_tileset.png" id="1_klwng"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yuy2b"]
 size = Vector2(6, 8)
 
-[node name="Key" type="RigidBody2D" unique_id=192406798]
-collision_layer = 5
-collision_mask = 3
+[node name="Key" type="StaticBody2D" unique_id=1346599293]
+collision_layer = 4
+script = ExtResource("1_ef0qq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404775240]
 shape = SubResource("RectangleShape2D_yuy2b")

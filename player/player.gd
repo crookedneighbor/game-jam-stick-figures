@@ -10,8 +10,21 @@ var is_running := false
 @onready var coyote_timer: Timer = $CoyoteTimer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var down_prop_detector: RayCast2D = $DownPropDetector
+@onready var directional_prop_detector: RayCast2D = $DirectionalPropDetector
+@onready var grabber: Node2D = $Grabber
+
+var current_collider: Prop = null
+var holding: Prop = null
 
 func _physics_process(_delta: float) -> void:
+	_update_current_collider()
+	
+	if Input.is_action_just_pressed("grab") and can_grab():
+		grab(current_collider)
+	elif Input.is_action_just_pressed("grab") and can_throw():
+		throw()
+
 	is_running = Input.is_action_pressed("running")
 
 	var was_on_floor := is_on_floor()
@@ -24,6 +37,24 @@ func _physics_process(_delta: float) -> void:
 func trying_to_jump() -> bool:
 	return Input.is_action_just_pressed("jump") and (is_on_floor() or coyote_timer.time_left > 0)
 
+func can_grab() -> bool:
+	return current_collider and not holding
+
+func can_throw() -> bool:
+	return !!holding
+
+func grab(node: Prop) -> void:
+	holding = node
+	node.reparent(grabber)
+	node.pick_up()
+
+func throw() -> void:
+	if holding is not Prop:
+		return
+	
+	holding.reparent(get_tree().root)
+	holding.throw(direction)
+
 func get_speed() -> float:
 	if is_running:
 		return MAX_RUNNING_SPEED
@@ -32,6 +63,8 @@ func get_speed() -> float:
 func update_direction() -> void:
 	direction = Input.get_axis("left", "right")
 	sprite.flip_h = direction == -1.0
+	if direction:
+		directional_prop_detector.target_position.x = -5.0 if direction == -1.0 else 5.0
 
 func update_animation(name: String) -> bool:
 	if name == current_animation:
@@ -39,3 +72,16 @@ func update_animation(name: String) -> bool:
 	current_animation = name
 	animation_player.play(name)
 	return true
+
+func _update_current_collider() -> void:
+	var new_collider := directional_prop_detector.get_collider()
+	if new_collider:
+		current_collider = new_collider
+		return
+
+	new_collider = down_prop_detector.get_collider()
+	if new_collider:
+		current_collider = new_collider
+		return
+
+	current_collider = null
