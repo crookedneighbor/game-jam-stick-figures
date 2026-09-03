@@ -3,7 +3,8 @@ class_name Prop extends RigidBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var sprite: Sprite2D = $Sprite2D
 
-func pick_up() -> void:
+func pick_up(new_parent: Node2D) -> void:
+	self.reparent(new_parent)
 	collision_shape.disabled = true
 	gravity_scale = 0
 	

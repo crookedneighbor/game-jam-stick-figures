@@ -56,8 +56,7 @@ func can_throw() -> bool:
 
 func grab(node: Prop) -> void:
 	holding = node
-	node.reparent(grabber)
-	node.pick_up()
+	node.pick_up(grabber)
 
 func throw() -> void:
 	if holding is not Prop:
