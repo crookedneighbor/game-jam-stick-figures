@@ -9,6 +9,7 @@ size = Vector2(6, 8)
 [node name="Key" type="RigidBody2D" unique_id=480980840]
 collision_layer = 4
 collision_mask = 3
+lock_rotation = true
 script = ExtResource("1_ef0qq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404775240]
