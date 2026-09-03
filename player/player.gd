@@ -78,11 +78,11 @@ func update_direction() -> void:
 		last_direction = direction
 		directional_prop_detector.target_position.x = -5.0 if direction == -1.0 else 5.0
 
-func update_animation(name: String) -> bool:
-	if name == current_animation:
+func update_animation(anim_name: String) -> bool:
+	if anim_name == current_animation:
 		return false
-	current_animation = name
-	animation_player.play(name)
+	current_animation = anim_name
+	animation_player.play(anim_name)
 	return true
 
 func _update_current_collider() -> void:
