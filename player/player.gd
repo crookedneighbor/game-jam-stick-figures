@@ -11,12 +11,22 @@ var is_running := false
 @onready var coyote_timer: Timer = $CoyoteTimer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var up_prop_detector: RayCast2D = $UpPropDetector
 @onready var down_prop_detector: RayCast2D = $DownPropDetector
 @onready var directional_prop_detector: RayCast2D = $DirectionalPropDetector
 @onready var grabber: Node2D = $Grabber
 
 var current_collider: Prop = null
 var holding: Prop = null
+
+var prop_detectors: Array[RayCast2D] = []
+
+func _ready() -> void:
+	prop_detectors = [
+		up_prop_detector,
+		down_prop_detector,
+		directional_prop_detector
+	]
 
 func _physics_process(_delta: float) -> void:
 	_update_current_collider()
@@ -76,14 +86,9 @@ func update_animation(name: String) -> bool:
 	return true
 
 func _update_current_collider() -> void:
-	var new_collider := directional_prop_detector.get_collider()
-	if new_collider:
-		current_collider = new_collider
-		return
-
-	new_collider = down_prop_detector.get_collider()
-	if new_collider:
-		current_collider = new_collider
-		return
+	for detector in prop_detectors:
+		if detector.is_colliding():
+			current_collider = detector.get_collider()
+			return
 
 	current_collider = null
