@@ -73,10 +73,10 @@ func get_speed() -> float:
 
 func update_direction() -> void:
 	direction = Input.get_axis("left", "right")
-	sprite.flip_h = direction == -1.0
 	if direction:
 		last_direction = direction
 		directional_prop_detector.target_position.x = -5.0 if direction == -1.0 else 5.0
+	sprite.flip_h = last_direction == -1.0
 
 func update_animation(anim_name: String) -> bool:
 	if anim_name == current_animation:
