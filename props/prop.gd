@@ -11,6 +11,7 @@ func pick_up() -> void:
 
 func throw(direction: float) -> void:
 	collision_shape.disabled = false
+	reparent(get_tree().root)
 
 	if direction == 1.0:
 		print('right')

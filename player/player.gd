@@ -5,6 +5,7 @@ const MAX_RUNNING_SPEED := 200.0
 
 var current_animation := "idle"
 var direction := 0.0
+var last_direction := 0.0
 var is_running := false
 
 @onready var coyote_timer: Timer = $CoyoteTimer
@@ -52,8 +53,8 @@ func throw() -> void:
 	if holding is not Prop:
 		return
 	
-	holding.reparent(get_tree().root)
-	holding.throw(direction)
+	holding.throw(last_direction)
+	holding = null
 
 func get_speed() -> float:
 	if is_running:
@@ -64,6 +65,7 @@ func update_direction() -> void:
 	direction = Input.get_axis("left", "right")
 	sprite.flip_h = direction == -1.0
 	if direction:
+		last_direction = direction
 		directional_prop_detector.target_position.x = -5.0 if direction == -1.0 else 5.0
 
 func update_animation(name: String) -> bool:
