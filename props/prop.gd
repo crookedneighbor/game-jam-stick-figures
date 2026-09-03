@@ -1,4 +1,4 @@
-class_name Prop extends StaticBody2D
+class_name Prop extends RigidBody2D
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var sprite: Sprite2D = $Sprite2D
