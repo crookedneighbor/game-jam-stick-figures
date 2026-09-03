@@ -25,5 +25,5 @@ func physics_process(delta: float) -> PlayerState:
 	if player.velocity.y > 0:
 		player.update_animation("fall")
 	
-	player.velocity.x = move_toward(player.velocity.x, player.direction * player.MAX_RUNNING_SPEED, ACCELERATION * delta)
+	player.velocity.x = move_toward(player.velocity.x, player.direction * player.get_speed(), ACCELERATION * delta)
 	return null

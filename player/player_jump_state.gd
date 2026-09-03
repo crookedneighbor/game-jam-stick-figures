@@ -17,7 +17,10 @@ func process(_delta: float) -> PlayerState:
 	return null
 
 func physics_process(delta: float) -> PlayerState:
-	player.velocity.x = move_toward(player.velocity.x, player.direction * player.MAX_RUNNING_SPEED, ACCELERATION * delta)
-	player.velocity.y = JUMP_VELOCITY
+	player.velocity.x = move_toward(player.velocity.x, player.direction * player.get_speed(), ACCELERATION * delta)
+	var jump_power := JUMP_VELOCITY
+	if player.holding:
+		jump_power *= 0.75
+	player.velocity.y = jump_power
 		
 	return fall_state
