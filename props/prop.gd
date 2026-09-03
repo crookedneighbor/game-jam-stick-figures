@@ -5,20 +5,25 @@ class_name Prop extends RigidBody2D
 
 func pick_up() -> void:
 	collision_shape.disabled = true
-	position.x = 0
-	position.y = -1
+	gravity_scale = 0
+	
+	var above_player := Vector2(0, -1)
+	var tween := create_tween()
+	tween.tween_property(self, "position", above_player, 0.25)
+	
 	sprite.flip_v = true
 
 func throw(direction: float) -> void:
-	collision_shape.disabled = false
 	reparent(get_tree().root)
+	sprite.flip_v = false
 
-	if direction == 1.0:
-		print('right')
-		return
-	if direction == -1.0:
-		print("left")
-		return
+	collision_shape.disabled = false
+	gravity_scale = 1
 	
-	print('down')
-		
+	var x_pos := global_position.x + 100
+	if direction == -1:
+		x_pos *= -1
+	
+	var target_position := Vector2(x_pos, global_position.y - 500)
+	var impulse := target_position.normalized() * 200
+	apply_central_impulse(impulse)
