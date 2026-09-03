@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhvi3d4lxhbwl"]
 
-[ext_resource type="Script" uid="uid://b1lnbwaybqq8x" path="res://props/prop.gd" id="1_ef0qq"]
+[ext_resource type="Script" uid="uid://b4wt8hfiplgf8" path="res://props/key.gd" id="1_ef0qq"]
 [ext_resource type="Texture2D" uid="uid://px5mdohiva4s" path="res://assets/sprites/alphaBG_tileset.png" id="1_klwng"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yuy2b"]

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dl7kfqyi6jevk"]
+
+[ext_resource type="Texture2D" uid="uid://px5mdohiva4s" path="res://assets/sprites/alphaBG_tileset.png" id="1_8oyrb"]
+[ext_resource type="Script" uid="uid://t2k4w8hlhpho" path="res://props/locked_door.gd" id="1_iqh3a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yuy2b"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5ryl"]
+size = Vector2(14, 8)
+
+[node name="LockedDoor" type="StaticBody2D" unique_id=259644050]
+collision_mask = 4
+script = ExtResource("1_iqh3a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1269853680]
+modulate = Color(0.54509807, 0.5254902, 0.29411766, 1)
+texture = ExtResource("1_8oyrb")
+region_enabled = true
+region_rect = Rect2(48, 32, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215827086]
+shape = SubResource("RectangleShape2D_yuy2b")
+
+[node name="OpenableArea" type="Area2D" parent="." unique_id=314112445]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OpenableArea" unique_id=1826422882]
+shape = SubResource("RectangleShape2D_x5ryl")
+
+[connection signal="body_entered" from="OpenableArea" to="." method="_on_body_entered"]
