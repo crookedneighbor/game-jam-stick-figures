@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bh3g2ro2maqpa"]
+
+[ext_resource type="Script" uid="uid://bal722x7ojb2h" path="res://level/shroud.gd" id="1_vqpix"]
+
+[node name="Shroud" type="Area2D" unique_id=1651046725]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_vqpix")
+
+[connection signal="body_entered" from="." to="." method="_on_enter"]
