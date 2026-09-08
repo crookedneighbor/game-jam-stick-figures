@@ -117,6 +117,7 @@ shape = SubResource("CapsuleShape2D_rgyib")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=493949895]
 process_mode = 3
 zoom = Vector2(2, 2)
+limit_top = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1652146495]
 libraries/ = SubResource("AnimationLibrary_g1dw6")
