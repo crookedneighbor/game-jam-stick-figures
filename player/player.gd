@@ -1,7 +1,7 @@
 class_name Player extends CharacterBody2D
 
 const MAX_HOLDING_SPEED := 50.0
-const MAX_WALKING_SPEED := 130.0
+const MAX_WALKING_SPEED := 80.0
 const MAX_RUNNING_SPEED := 200.0
 
 var current_animation := "idle"
