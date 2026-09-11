@@ -12,6 +12,8 @@ var is_running := false
 var max_memory := 600
 var memory: Array[Dictionary] = []
 
+var seconds_elapsed: int = 0
+
 @onready var coyote_timer: Timer = $CoyoteTimer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
@@ -20,6 +22,8 @@ var memory: Array[Dictionary] = []
 @onready var directional_prop_detector: RayCast2D = $DirectionalPropDetector
 @onready var grabber: Node2D = $Grabber
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var timer: Timer = $Timer
+@onready var countup_timer: RichTextLabel = $Menu/CountupTimer
 
 var current_collider: Prop = null
 var holding: Prop = null
@@ -33,6 +37,13 @@ func _ready() -> void:
 		down_prop_detector,
 		directional_prop_detector
 	]
+	GameManager.register_player(self)
+
+func _process(_delta) -> void:
+	if seconds_elapsed > 0:
+		var minutes = floori(seconds_elapsed / 60)
+		var seconds = seconds_elapsed % 60
+		countup_timer.text = "%2d:%02d" % [minutes, seconds]
 
 func _physics_process(_delta: float) -> void:
 	if rewinding:
@@ -144,3 +155,10 @@ func stop_rewind() -> void:
 func start_rewind() -> void:
 	rewinding = true
 	collision_shape.disabled = true
+
+func _on_timeout() -> void:
+	print('timeout')
+	seconds_elapsed += 1
+
+func start_timer() -> void:
+	timer.start()

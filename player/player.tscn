@@ -160,9 +160,9 @@ collision_mask = 4
 [node name="Grabber" type="Node2D" parent="." unique_id=1322140176]
 position = Vector2(0, -11)
 
-[node name="TouchControls" type="CanvasLayer" parent="." unique_id=1393330169]
+[node name="Menu" type="CanvasLayer" parent="." unique_id=1393330169]
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="TouchControls" unique_id=1923681197]
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Menu" unique_id=1923681197]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -177,7 +177,7 @@ action_right = &"right"
 action_up = &""
 action_down = &""
 
-[node name="Control" type="Control" parent="TouchControls" unique_id=1575665638]
+[node name="Control" type="Control" parent="Menu" unique_id=1575665638]
 layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
@@ -189,10 +189,25 @@ offset_top = -40.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="TouchScreenButton" type="TouchScreenButton" parent="TouchControls/Control" unique_id=619396777]
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Menu/Control" unique_id=619396777]
 modulate = Color(1, 1, 1, 0.54901963)
 position = Vector2(-88, -88)
 scale = Vector2(7, 7)
 texture_normal = ExtResource("9_hg6s5")
 shape = SubResource("CircleShape2D_yuy2b")
 action = "jump"
+
+[node name="CountupTimer" type="RichTextLabel" parent="Menu" unique_id=1311619981]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -136.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 48.0
+grow_horizontal = 0
+horizontal_alignment = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1886560979]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timeout"]

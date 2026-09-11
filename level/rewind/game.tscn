@@ -152,7 +152,7 @@ Your time starts
 NOW!"
 
 [node name="Friend" parent="Task Section" unique_id=919271820 instance=ExtResource("4_mfnbu")]
-position = Vector2(16, 48)
+position = Vector2(168, 48)
 text = "Where's the task?"
 
 [node name="Locked Door" type="Node" parent="." unique_id=1959135170]

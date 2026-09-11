@@ -16,6 +16,10 @@ run/main_scene="uid://pj8k2tood108"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*uid://vx3apway1en3"
+
 [display]
 
 window/size/viewport_width=640

@@ -36,4 +36,5 @@ func _unhandled_input(_event: InputEvent) -> void:
 	get_tree().paused = false
 	process_mode = Node.PROCESS_MODE_INHERIT
 
+	GameManager.player.start_timer()
 	queue_free()
