@@ -9,6 +9,7 @@ const JUMP_VELOCITY := -200.0
 
 func on_enter() -> void:
 	player.update_animation("jump")
+	player.play_sound("jump")
 	
 func on_exit() -> void:
 	pass

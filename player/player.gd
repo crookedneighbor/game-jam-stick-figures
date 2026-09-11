@@ -24,6 +24,12 @@ var seconds_elapsed: int = 0
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var timer: Timer = $Timer
 @onready var countup_timer: RichTextLabel = $Menu/CountupTimer
+@onready var audio_player: AudioStreamPlayer2D = $AudioPlayer
+
+const STEP = preload("uid://byqwnldwcsg3c")
+const JUMP = preload("uid://dcvpx1qd2jjy6")
+const PICKUP = preload("uid://c25uc87cpuxrg")
+const THROW = preload("uid://dcuhaswfjinqg")
 
 var current_collider: Prop = null
 var holding: Prop = null
@@ -41,8 +47,8 @@ func _ready() -> void:
 
 func _process(_delta) -> void:
 	if seconds_elapsed > 0:
-		var minutes = floori(seconds_elapsed / 60)
-		var seconds = seconds_elapsed % 60
+		var minutes := floori(seconds_elapsed / 60)
+		var seconds := seconds_elapsed % 60
 		countup_timer.text = "%2d:%02d" % [minutes, seconds]
 
 func _physics_process(_delta: float) -> void:
@@ -96,12 +102,14 @@ func grab(node: Prop) -> void:
 	node.pickup_complete.connect(_on_pickup_complete)
 	node.pick_up(grabber)
 	velocity = Vector2.ZERO
+	play_sound("pickup")
 
 func throw() -> void:
 	if holding is not Prop: return
 	
 	holding.throw(last_direction)
 	holding = null
+	play_sound("throw")
 
 func get_speed() -> float:
 	if holding: return MAX_HOLDING_SPEED
@@ -161,3 +169,18 @@ func _on_timeout() -> void:
 
 func start_timer() -> void:
 	timer.start()
+
+func play_sound(sound: String) -> void:
+	if sound == "jump":
+		audio_player.stream = JUMP
+	elif sound == "walk":
+		audio_player.stream = STEP
+	elif sound == "pickup":
+		audio_player.stream = PICKUP
+	elif sound == "throw":
+		audio_player.stream = THROW
+	else:
+		return
+		
+	audio_player.pitch_scale = randf_range(0.9, 1.1)
+	audio_player.play()

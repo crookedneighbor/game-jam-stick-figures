@@ -5,13 +5,20 @@ const ACCELERATION = 500.0
 @onready var idle_state: PlayerIdleState = $"../PlayerIdleState"
 @onready var jump_state: PlayerJumpState = $"../PlayerJumpState"
 
+var since_last_step_sound: float = 0.0
+
 func on_enter() -> void:
 	player.update_animation("walk")
+	player.play_sound("walk")
 	
 func on_exit() -> void:
-	pass
+	since_last_step_sound = 0.0
 
 func process(_delta: float) -> PlayerState:
+	since_last_step_sound += _delta
+	if since_last_step_sound > .3:
+		since_last_step_sound = 0
+		player.play_sound("walk")
 	return null
 
 func physics_process(delta: float) -> PlayerState:
