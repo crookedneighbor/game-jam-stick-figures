@@ -8,9 +8,11 @@ class_name Friend extends Area2D
 func _ready() -> void:
 	label.text = text
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	animation_player.play("show")
 
-
-func _on_body_exited(body: Node2D) -> void:
-	animation_player.play_backwards("show")
+func _on_body_exited(_body: Node2D) -> void:
+	await get_tree().create_timer(1).timeout
+	
+	if !animation_player.is_playing():
+		animation_player.play_backwards("show")
