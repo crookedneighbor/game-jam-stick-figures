@@ -21,8 +21,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	if play_button_visible:
-		animation_player.play("disappear")
-		await animation_player.animation_finished
 		get_tree().change_scene_to_file("res://level/rewind/game.tscn")
 
 	play_button_visible = true

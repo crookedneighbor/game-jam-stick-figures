@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Sticker Figure Platformer"
-run/main_scene="uid://cx4nses7mnfpx"
+run/main_scene="uid://pj8k2tood108"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

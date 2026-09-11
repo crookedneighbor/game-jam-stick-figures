@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://lnvvom1rge8h"]
+
+[ext_resource type="Script" uid="uid://dr2cxjup3i0ei" path="res://props/letter/task.gd" id="1_bp8ra"]
+[ext_resource type="FontFile" uid="uid://pw4oln7ywrxc" path="res://assets/fonts/NotJamMonoClean13/Not Jam Mono Clean 13.ttf" id="2_ibhlb"]
+
+[sub_resource type="Gradient" id="Gradient_fqjh6"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yuy2b"]
+gradient = SubResource("Gradient_fqjh6")
+
+[node name="Task" type="CanvasLayer" unique_id=1037001710]
+script = ExtResource("1_bp8ra")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=198638810]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 40.0
+offset_right = -64.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("GradientTexture2D_yuy2b")
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=1223834142]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -124.0
+offset_right = 256.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+theme_override_font_sizes/normal_font_size = 42
+horizontal_alignment = 1
+
+[node name="Text" type="RichTextLabel" parent="." unique_id=728541334]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -76.0
+offset_right = 224.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_ibhlb")
+theme_override_font_sizes/normal_font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
