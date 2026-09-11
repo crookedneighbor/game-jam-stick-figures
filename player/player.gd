@@ -157,7 +157,6 @@ func start_rewind() -> void:
 	collision_shape.disabled = true
 
 func _on_timeout() -> void:
-	print('timeout')
 	seconds_elapsed += 1
 
 func start_timer() -> void:
