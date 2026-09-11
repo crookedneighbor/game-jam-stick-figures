@@ -6,6 +6,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yuy2b"]
 size = Vector2(6, 8)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_yuy2b"]
+
 [node name="Key" type="RigidBody2D" unique_id=480980840]
 collision_layer = 4
 collision_mask = 3
@@ -20,3 +22,7 @@ modulate = Color(0.54509807, 0.5254902, 0.29411766, 1)
 texture = ExtResource("1_klwng")
 region_enabled = true
 region_rect = Rect2(40, 56, 8, 8)
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=852647308]
+shape = SubResource("CircleShape2D_yuy2b")
+action = "grab"
