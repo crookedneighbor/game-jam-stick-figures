@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dn2mbfct6isjx" path="res://player/player_walk_state.gd" id="6_hg6s5"]
 [ext_resource type="Script" uid="uid://cweqtck46k10f" path="res://player/player_jump_state.gd" id="7_8t03j"]
 [ext_resource type="Script" uid="uid://bwuxhg5qp3jgj" path="res://player/player_fall_state.gd" id="8_rgyib"]
+[ext_resource type="Texture2D" uid="uid://d22r8h1pltlb4" path="res://assets/sprites/menu.png" id="9_hg6s5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgyib"]
 radius = 2.0
@@ -99,6 +100,8 @@ _data = {
 &"walk": SubResource("Animation_yw30f")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_yuy2b"]
+
 [node name="Player" type="CharacterBody2D" unique_id=420091390]
 collision_layer = 2
 collision_mask = 5
@@ -156,3 +159,40 @@ collision_mask = 4
 
 [node name="Grabber" type="Node2D" parent="." unique_id=1322140176]
 position = Vector2(0, -11)
+
+[node name="TouchControls" type="CanvasLayer" parent="." unique_id=1393330169]
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="TouchControls" unique_id=1923681197]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = -40.0
+grow_vertical = 0
+deadzone_ratio = 0.2
+action_left = &"left"
+action_right = &"right"
+action_up = &""
+action_down = &""
+
+[node name="Control" type="Control" parent="TouchControls" unique_id=1575665638]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="TouchControls/Control" unique_id=619396777]
+modulate = Color(1, 1, 1, 0.54901963)
+position = Vector2(-88, -88)
+scale = Vector2(7, 7)
+texture_normal = ExtResource("9_hg6s5")
+shape = SubResource("CircleShape2D_yuy2b")
+action = "jump"
