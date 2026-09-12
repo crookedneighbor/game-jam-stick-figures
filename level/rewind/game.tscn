@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dl7kfqyi6jevk" path="res://props/locked_door.tscn" id="5_bb8l5"]
 [ext_resource type="PackedScene" uid="uid://d3o57t4yqjqqu" path="res://player/player.tscn" id="5_cis0s"]
 [ext_resource type="PackedScene" uid="uid://bh3g2ro2maqpa" path="res://level/shroud.tscn" id="5_spxwb"]
+[ext_resource type="PackedScene" uid="uid://ci0s2oxfc7e20" path="res://props/letter.tscn" id="5_t826x"]
 [ext_resource type="PackedScene" uid="uid://bhvi3d4lxhbwl" path="res://props/key.tscn" id="6_spxwb"]
 [ext_resource type="AudioStream" uid="uid://cgqnlqooablhk" path="res://assets/music/Turn Up The Gremlin [Stereo mix (WAV)].wav" id="8_t826x"]
 
@@ -146,6 +147,9 @@ position = Vector2(40, 48)
 position = Vector2(168, 48)
 text = "Where's the task?"
 
+[node name="Letter" parent="Task Section" unique_id=480980840 instance=ExtResource("5_t826x")]
+position = Vector2(16, 40)
+
 [node name="Locked Door" type="Node" parent="." unique_id=1959135170]
 
 [node name="Friend2" parent="Locked Door" unique_id=1523434863 instance=ExtResource("4_mfnbu")]
@@ -155,7 +159,7 @@ text = "Door's locked..."
 [node name="LockedDoor" parent="Locked Door" unique_id=259644050 instance=ExtResource("5_bb8l5")]
 position = Vector2(363, 300)
 
-[node name="Key" parent="Locked Door" unique_id=480980840 instance=ExtResource("6_spxwb")]
+[node name="Key" parent="Locked Door" unique_id=1042393849 instance=ExtResource("6_spxwb")]
 position = Vector2(-72, 172)
 consumable = true
 

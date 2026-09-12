@@ -7,9 +7,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yuy2b"]
 size = Vector2(20, 10)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07s5v"]
-bg_color = Color(0.14117648, 0.18039216, 0.21960784, 0.5882353)
-
 [sub_resource type="Animation" id="Animation_lokw5"]
 length = 0.001
 tracks/0/type = "value"
@@ -77,7 +74,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/normal_font = ExtResource("3_lokw5")
 theme_override_font_sizes/normal_font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_07s5v")
 horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1116016290]
