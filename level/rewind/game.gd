@@ -10,8 +10,8 @@ func _ready() -> void:
 	player.threw.connect(_on_threw)
 
 
-func _on_pickup(item: Prop) -> void:
+func _on_pickup(_item: Prop) -> void:
 	friend.update_dialog(["you got it!"])
 
-func _on_threw(item: Prop) -> void:
+func _on_threw(_item: Prop) -> void:
 	friend.update_dialog(["you had it..."])

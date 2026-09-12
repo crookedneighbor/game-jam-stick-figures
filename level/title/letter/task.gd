@@ -5,11 +5,13 @@ signal task_acknowledged
 
 @export var title_text: String = "":
 	set(new_value):
-		title.text = new_value
+		if title:
+			title.text = new_value
 		title_text = new_value
 @export var task_text: String = "":
 	set(new_value):
-		text.text = new_value
+		if text:
+			text.text = new_value
 		task_text = new_value
 
 @onready var title: RichTextLabel = $Title
@@ -21,3 +23,6 @@ func _ready() -> void:
 
 func _on_letter_pressed() -> void:
 	task_acknowledged.emit()
+
+func update_text(val: String) -> void:
+	task_text = val

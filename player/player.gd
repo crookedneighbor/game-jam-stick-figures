@@ -50,9 +50,12 @@ func _ready() -> void:
 
 func _process(_delta) -> void:
 	if seconds_elapsed > 0:
-		var minutes := floori(seconds_elapsed / 60)
-		var seconds := seconds_elapsed % 60
-		countup_timer.text = "%2d:%02d" % [minutes, seconds]
+		countup_timer.text = get_timer_time()
+
+func get_timer_time() -> String:
+	var minutes := floori(float(seconds_elapsed) / 60)
+	var seconds := seconds_elapsed % 60
+	return "%2d:%02d" % [minutes, seconds]
 
 func _physics_process(_delta: float) -> void:
 	if rewinding:
@@ -175,6 +178,9 @@ func _on_timeout() -> void:
 
 func start_timer() -> void:
 	timer.start()
+
+func stop_timer() -> void:
+	timer.stop()
 
 func play_sound(sound: String) -> void:
 	if sound == "jump":

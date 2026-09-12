@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cebyrpt8q5v86"]
+
+[ext_resource type="Script" uid="uid://b7uggsnuksbwo" path="res://level/goal.gd" id="1_66l4y"]
+[ext_resource type="PackedScene" uid="uid://lnvvom1rge8h" path="res://level/title/letter/task.tscn" id="2_66l4y"]
+
+[node name="Goal" type="Area2D" unique_id=787647316]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_66l4y")
+
+[node name="Task" parent="." unique_id=1037001710 instance=ExtResource("2_66l4y")]
+visible = false
+title_text = "GOAL!"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
