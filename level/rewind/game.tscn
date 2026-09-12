@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ci0s2oxfc7e20" path="res://props/letter.tscn" id="5_t826x"]
 [ext_resource type="PackedScene" uid="uid://bhvi3d4lxhbwl" path="res://props/key.tscn" id="6_spxwb"]
 [ext_resource type="AudioStream" uid="uid://cgqnlqooablhk" path="res://assets/music/Turn Up The Gremlin [Stereo mix (WAV)].wav" id="8_t826x"]
-[ext_resource type="PackedScene" uid="uid://cwd47v5r7wbs4" path="res://level/key_needer.tscn" id="10_3l64k"]
+[ext_resource type="PackedScene" uid="uid://cwd47v5r7wbs4" path="res://level/letter_needer.tscn" id="10_3l64k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_mfnbu")
@@ -195,3 +195,7 @@ position = Vector2(416, 296)
 position = Vector2(32.5, -8)
 shape = SubResource("RectangleShape2D_x5ryl")
 debug_color = Color(0.45451933, 0.4489323, 1, 0.41960785)
+
+[node name="Friend3" parent="KeyNeeder2" unique_id=1223650485 instance=ExtResource("4_mfnbu")]
+position = Vector2(32, 136)
+text = "Party time!"
