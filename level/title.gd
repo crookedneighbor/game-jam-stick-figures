@@ -14,14 +14,5 @@ func _ready() -> void:
 	await animation_player.animation_finished
 	play_button_visible = true
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is not InputEvent:
-		return
-	if not event.pressed:
-		return
-	
-	if play_button_visible:
-		get_tree().change_scene_to_file("res://level/rewind/game.tscn")
-
-	play_button_visible = true
-	animation_player.play('show')
+func play_game() -> void:
+	get_tree().change_scene_to_file("res://level/rewind/game.tscn")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://8ao4ofaqw0xa" path="res://level/title.gd" id="1_a2iwg"]
 [ext_resource type="FontFile" uid="uid://d2hbdqarnf21n" path="res://assets/fonts/BoreBlasters16/Bore Blasters 21.ttf" id="1_kfmc5"]
+[ext_resource type="PackedScene" uid="uid://cb2cdw2c2ykuu" path="res://props/letter/letter.tscn" id="3_rkss2"]
 
 [sub_resource type="Animation" id="Animation_a2iwg"]
 length = 0.001
@@ -96,18 +97,6 @@ tracks/7/path = NodePath("P:modulate")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Button:modulate")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -213,18 +202,6 @@ tracks/7/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Button:modulate")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(2.5, 3),
-"transitions": PackedFloat32Array(1, 0.5),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_pep7y"]
 resource_name = "disappear"
@@ -260,18 +237,6 @@ tracks/2/path = NodePath("P:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Button:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
@@ -377,18 +342,6 @@ tracks/7/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Button:modulate")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_opjfq"]
 _data = {
@@ -397,16 +350,6 @@ _data = {
 &"disappear": SubResource("Animation_pep7y"),
 &"show": SubResource("Animation_opjfq")
 }
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2iwg"]
-bg_color = Color(0, 0, 0, 0.4117647)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-corner_detail = 4
-expand_margin_left = 20.0
-expand_margin_right = 20.0
 
 [node name="Title" type="CanvasLayer" unique_id=1838946970]
 script = ExtResource("1_a2iwg")
@@ -474,20 +417,14 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=875967822]
 libraries/ = SubResource("AnimationLibrary_opjfq")
 
-[node name="Button" type="Button" parent="." unique_id=1459707338]
-modulate = Color(1, 1, 1, 0)
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -55.0
-offset_top = -104.0
-offset_right = 55.0
-offset_bottom = -53.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_fonts/font = ExtResource("1_kfmc5")
-theme_override_font_sizes/font_size = 42
-theme_override_styles/normal = SubResource("StyleBoxFlat_a2iwg")
-text = "PLAY"
+[node name="Letter" parent="." unique_id=340776170 instance=ExtResource("3_rkss2")]
+offset_left = 240.0
+offset_top = 176.0
+offset_right = 248.0
+offset_bottom = 184.0
+title_text = "TASK"
+task_text = "RSVP for Josh's party. 
+Fastest time wins.
+
+Your time starts 
+when you tap this task."

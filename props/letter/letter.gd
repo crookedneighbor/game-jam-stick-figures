@@ -1,5 +1,5 @@
 @tool
-class_name Letter extends Area2D
+class_name Letter extends Button
 
 @export var title_text: String = "":
 	set(value):
@@ -19,22 +19,26 @@ func _ready() -> void:
 	task.title_text = title_text
 	task.task_text = task_text
 
-func _on_body_entered(_body: Node2D) -> void:
-	state = "opening"
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	get_tree().paused = true
-	animation_player.play("show_letter")
-	await animation_player.animation_finished
-	state = "open"
+func _on_button_pressed() -> void:
+	if state == "closing" or state == "opening":
+		return
 
-func _unhandled_input(_event: InputEvent) -> void:
-	if state != "open":
+	if state == "closed":
+		state = "opening"
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		get_tree().paused = true
+		animation_player.play("show_letter")
+		await animation_player.animation_finished
+		state = "open"
 		return
 	
-	state = "closing"
-	animation_player.play_backwards("show_letter")
-	get_tree().paused = false
-	process_mode = Node.PROCESS_MODE_INHERIT
+	print('unknown state')
 
-	GameManager.player.start_timer()
-	queue_free()
+func _on_task_acknowledgement() -> void:
+	if state == "open":
+		state = "closing"
+		animation_player.play_backwards("show_letter")
+		get_tree().paused = false
+		process_mode = Node.PROCESS_MODE_INHERIT
+		get_tree().change_scene_to_file("res://level/rewind/game.tscn")
+		return

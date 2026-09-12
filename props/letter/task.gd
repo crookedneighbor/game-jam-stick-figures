@@ -1,6 +1,8 @@
 @tool
 class_name Task extends CanvasLayer
 
+signal task_acknowledged
+
 @export var title_text: String = "":
 	set(new_value):
 		title.text = new_value
@@ -16,3 +18,6 @@ class_name Task extends CanvasLayer
 func _ready() -> void:
 	title.text = title_text
 	text.text = task_text
+
+func _on_letter_pressed() -> void:
+	task_acknowledged.emit()

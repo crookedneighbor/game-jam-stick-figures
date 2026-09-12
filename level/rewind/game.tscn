@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://clbxmd20nn685"]
 
 [ext_resource type="Texture2D" uid="uid://px5mdohiva4s" path="res://assets/sprites/alphaBG_tileset.png" id="1_mfnbu"]
-[ext_resource type="PackedScene" uid="uid://cb2cdw2c2ykuu" path="res://props/letter/letter.tscn" id="4_mcvun"]
 [ext_resource type="PackedScene" uid="uid://c1a1mqtdr3sc4" path="res://npcs/friend.tscn" id="4_mfnbu"]
 [ext_resource type="PackedScene" uid="uid://dl7kfqyi6jevk" path="res://props/locked_door.tscn" id="5_bb8l5"]
 [ext_resource type="PackedScene" uid="uid://d3o57t4yqjqqu" path="res://player/player.tscn" id="5_cis0s"]
@@ -142,15 +141,6 @@ shape = SubResource("RectangleShape2D_yuy2b")
 position = Vector2(40, 48)
 
 [node name="Task Section" type="Node" parent="." unique_id=707630389]
-
-[node name="Letter" parent="Task Section" unique_id=340776170 instance=ExtResource("4_mcvun")]
-position = Vector2(304, 40)
-title_text = "TASK"
-task_text = "RSVP for Josh's party. 
-Fastest time wins.
-
-Your time starts 
-NOW!"
 
 [node name="Friend" parent="Task Section" unique_id=919271820 instance=ExtResource("4_mfnbu")]
 position = Vector2(168, 48)

@@ -9,6 +9,8 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_yuy2b"]
 gradient = SubResource("Gradient_fqjh6")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yuy2b"]
+
 [node name="Task" type="CanvasLayer" unique_id=1037001710]
 script = ExtResource("1_bp8ra")
 
@@ -59,3 +61,11 @@ theme_override_fonts/normal_font = ExtResource("2_ibhlb")
 theme_override_font_sizes/normal_font_size = 26
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=134455518]
+position = Vector2(320, 176.00002)
+scale = Vector2(26, 14)
+shape = SubResource("RectangleShape2D_yuy2b")
+
+[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]
+[connection signal="pressed" from="TouchScreenButton" to="." method="_on_letter_pressed"]
