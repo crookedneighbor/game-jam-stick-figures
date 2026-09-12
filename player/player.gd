@@ -78,6 +78,9 @@ func _physics_process(_delta: float) -> void:
 
 	_update_current_collider()
 	
+	if up_prop_detector.is_colliding():
+		current_collider.bounce(last_direction * -1)
+	
 	if Input.is_action_just_pressed("grab") and can_grab():
 		grab(current_collider)
 	elif Input.is_action_just_pressed("grab") and can_throw():

@@ -30,6 +30,11 @@ func throw(direction: float) -> void:
 	# throw the other direction when facing that way
 	if direction == -1: x_pos *= -1
 	
-	var target_position := Vector2(x_pos, global_position.y - 500)
+	var target_position := Vector2(x_pos, global_position.y - 300)
+	var impulse := target_position.normalized() * 200
+	apply_central_impulse(impulse)
+
+func bounce(direction: float) -> void:
+	var target_position := Vector2(global_position.x + (direction * 10), global_position.y + 10)
 	var impulse := target_position.normalized() * 200
 	apply_central_impulse(impulse)
