@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d3o57t4yqjqqu" path="res://player/player.tscn" id="5_cis0s"]
 [ext_resource type="PackedScene" uid="uid://bh3g2ro2maqpa" path="res://level/shroud.tscn" id="5_spxwb"]
 [ext_resource type="PackedScene" uid="uid://bhvi3d4lxhbwl" path="res://props/key.tscn" id="6_spxwb"]
-[ext_resource type="AudioStream" uid="uid://cfmpfn6a2dt7" path="res://assets/music/Wizened Balloon [Stereo mix (WAV)].wav" id="8_t826x"]
+[ext_resource type="AudioStream" uid="uid://cgqnlqooablhk" path="res://assets/music/Turn Up The Gremlin [Stereo mix (WAV)].wav" id="8_t826x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_mfnbu")
