@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cb2cdw2c2ykuu"]
 
-[ext_resource type="Script" uid="uid://it0fbqh8y6xe" path="res://props/letter/letter.gd" id="1_fqjh6"]
-[ext_resource type="PackedScene" uid="uid://lnvvom1rge8h" path="res://props/letter/task.tscn" id="3_wfisl"]
+[ext_resource type="Script" uid="uid://it0fbqh8y6xe" path="res://level/title/letter/letter.gd" id="1_fqjh6"]
+[ext_resource type="FontFile" uid="uid://ca42po1tw47i8" path="res://assets/fonts/Undead Pixel Light 8/Undead Pixel 8.ttf" id="3_ipcv0"]
+[ext_resource type="PackedScene" uid="uid://lnvvom1rge8h" path="res://level/title/letter/task.tscn" id="3_wfisl"]
 
 [sub_resource type="Animation" id="Animation_mcvun"]
 length = 0.001
@@ -17,10 +18,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(0, 400)]
 }
-
-[sub_resource type="Animation" id="Animation_mfnbu"]
-resource_name = "bounce"
-loop_mode = 2
 
 [sub_resource type="Animation" id="Animation_wfisl"]
 resource_name = "show_letter"
@@ -40,7 +37,6 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bb8l5"]
 _data = {
 &"RESET": SubResource("Animation_mcvun"),
-&"bounce": SubResource("Animation_mfnbu"),
 &"show_letter": SubResource("Animation_wfisl")
 }
 
@@ -48,21 +44,46 @@ _data = {
 load_path = "res://.godot/imported/letter.png-5eaa8206e43ebf8fcfa63daf4ae1a602.ctex"
 
 [node name="Letter" type="Button" unique_id=566927467]
-scale = Vector2(18.000002, 18.000002)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0, 3)
+offset_transform_position = Vector2(0, -9.515559)
 flat = true
 script = ExtResource("1_fqjh6")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2135158232]
 libraries/ = SubResource("AnimationLibrary_bb8l5")
-autoplay = &"bounce"
 
 [node name="Task" parent="." unique_id=1037001710 instance=ExtResource("3_wfisl")]
 offset = Vector2(0, 400)
 transform = Transform2D(1, 0, 0, 1, 0, 400)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054301964]
-position = Vector2(3.9999995, 2.6666663)
+position = Vector2(320, 224)
+scale = Vector2(16, 16)
 texture = SubResource("CompressedTexture2D_ujnhx")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=307524009]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = 104.0
+offset_right = 64.0
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_ipcv0")
+theme_override_font_sizes/normal_font_size = 8
+text = "Tap the task to start"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="." to="." method="_on_button_pressed"]
 [connection signal="task_acknowledged" from="Task" to="." method="_on_task_acknowledgement"]

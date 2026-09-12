@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://lnvvom1rge8h"]
 
-[ext_resource type="Script" uid="uid://dr2cxjup3i0ei" path="res://props/letter/task.gd" id="1_bp8ra"]
+[ext_resource type="Script" uid="uid://dr2cxjup3i0ei" path="res://level/title/letter/task.gd" id="1_bp8ra"]
 [ext_resource type="FontFile" uid="uid://pw4oln7ywrxc" path="res://assets/fonts/NotJamMonoClean13/Not Jam Mono Clean 13.ttf" id="2_ibhlb"]
 
 [sub_resource type="Gradient" id="Gradient_fqjh6"]

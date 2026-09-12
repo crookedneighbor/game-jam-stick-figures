@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://pj8k2tood108"]
 
-[ext_resource type="Script" uid="uid://8ao4ofaqw0xa" path="res://level/title.gd" id="1_a2iwg"]
-[ext_resource type="FontFile" uid="uid://d2hbdqarnf21n" path="res://assets/fonts/BoreBlasters16/Bore Blasters 21.ttf" id="1_kfmc5"]
-[ext_resource type="PackedScene" uid="uid://cb2cdw2c2ykuu" path="res://props/letter/letter.tscn" id="3_rkss2"]
+[ext_resource type="Script" uid="uid://8ao4ofaqw0xa" path="res://level/title/title.gd" id="1_4ijdg"]
+[ext_resource type="FontFile" uid="uid://d2hbdqarnf21n" path="res://assets/fonts/BoreBlasters16/Bore Blasters 21.ttf" id="2_36nwm"]
+[ext_resource type="PackedScene" uid="uid://cb2cdw2c2ykuu" path="res://level/title/letter/letter.tscn" id="3_ve0e8"]
 
 [sub_resource type="Animation" id="Animation_a2iwg"]
 length = 0.001
@@ -352,7 +352,7 @@ _data = {
 }
 
 [node name="Title" type="CanvasLayer" unique_id=1838946970]
-script = ExtResource("1_a2iwg")
+script = ExtResource("1_4ijdg")
 
 [node name="R" type="RichTextLabel" parent="." unique_id=1386157913]
 modulate = Color(1, 1, 1, 0)
@@ -364,7 +364,7 @@ offset_top = 32.0
 offset_right = -54.0
 offset_bottom = 217.0
 grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("1_kfmc5")
+theme_override_fonts/normal_font = ExtResource("2_36nwm")
 theme_override_font_sizes/normal_font_size = 168
 text = "R"
 horizontal_alignment = 1
@@ -379,7 +379,7 @@ offset_top = 32.0
 offset_right = 48.0
 offset_bottom = 217.0
 grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("1_kfmc5")
+theme_override_fonts/normal_font = ExtResource("2_36nwm")
 theme_override_font_sizes/normal_font_size = 168
 text = "S"
 horizontal_alignment = 1
@@ -394,7 +394,7 @@ offset_top = 32.0
 offset_right = 151.0
 offset_bottom = 217.0
 grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("1_kfmc5")
+theme_override_fonts/normal_font = ExtResource("2_36nwm")
 theme_override_font_sizes/normal_font_size = 168
 text = "V"
 horizontal_alignment = 1
@@ -409,7 +409,7 @@ offset_top = 32.0
 offset_right = 253.0
 offset_bottom = 217.0
 grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("1_kfmc5")
+theme_override_fonts/normal_font = ExtResource("2_36nwm")
 theme_override_font_sizes/normal_font_size = 168
 text = "P"
 horizontal_alignment = 1
@@ -417,11 +417,7 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=875967822]
 libraries/ = SubResource("AnimationLibrary_opjfq")
 
-[node name="Letter" parent="." unique_id=340776170 instance=ExtResource("3_rkss2")]
-offset_left = 240.0
-offset_top = 176.0
-offset_right = 248.0
-offset_bottom = 184.0
+[node name="Letter" parent="." unique_id=340776170 instance=ExtResource("3_ve0e8")]
 title_text = "TASK"
 task_text = "RSVP for Josh's party. 
 Fastest time wins.
