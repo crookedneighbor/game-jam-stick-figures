@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://dn2mbfct6isjx" path="res://player/player_walk_state.gd" id="6_hg6s5"]
 [ext_resource type="Script" uid="uid://cweqtck46k10f" path="res://player/player_jump_state.gd" id="7_8t03j"]
 [ext_resource type="Script" uid="uid://bwuxhg5qp3jgj" path="res://player/player_fall_state.gd" id="8_rgyib"]
-[ext_resource type="Texture2D" uid="uid://d22r8h1pltlb4" path="res://assets/sprites/menu.png" id="9_hg6s5"]
+[ext_resource type="Texture2D" uid="uid://dqgq7i1viigpw" path="res://assets/sprites/movement_button.png" id="9_hg6s5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgyib"]
 radius = 2.0
@@ -100,6 +100,10 @@ _data = {
 &"walk": SubResource("Animation_yw30f")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_hg6s5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8t03j"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_yuy2b"]
 
 [node name="Player" type="CharacterBody2D" unique_id=420091390]
@@ -162,20 +166,32 @@ position = Vector2(0, -11)
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=1393330169]
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="Menu" unique_id=1923681197]
+[node name="Control2" type="Control" parent="Menu" unique_id=1124773755]
+layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -80.0
-offset_right = 80.0
-offset_bottom = -40.0
+offset_top = -40.0
+offset_right = 40.0
 grow_vertical = 0
-deadzone_ratio = 0.2
-action_left = &"left"
-action_right = &"right"
-action_up = &""
-action_down = &""
+
+[node name="RightButton" type="TouchScreenButton" parent="Menu/Control2" unique_id=38853123]
+modulate = Color(1, 1, 1, 0.54901963)
+position = Vector2(160, -32)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture_normal = ExtResource("9_hg6s5")
+shape = SubResource("CircleShape2D_hg6s5")
+action = "right"
+
+[node name="LeftButton" type="TouchScreenButton" parent="Menu/Control2" unique_id=1112024664]
+modulate = Color(1, 1, 1, 0.54901963)
+position = Vector2(8, 31.999989)
+rotation = -1.5707964
+scale = Vector2(4, 4)
+texture_normal = ExtResource("9_hg6s5")
+shape = SubResource("CircleShape2D_8t03j")
+action = "left"
 
 [node name="Control" type="Control" parent="Menu" unique_id=1575665638]
 layout_mode = 3
@@ -191,8 +207,8 @@ grow_vertical = 0
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="Menu/Control" unique_id=619396777]
 modulate = Color(1, 1, 1, 0.54901963)
-position = Vector2(-88, -88)
-scale = Vector2(7, 7)
+position = Vector2(-40, -40)
+scale = Vector2(4, 4)
 texture_normal = ExtResource("9_hg6s5")
 shape = SubResource("CircleShape2D_yuy2b")
 action = "jump"
