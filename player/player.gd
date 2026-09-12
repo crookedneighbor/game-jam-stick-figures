@@ -1,5 +1,8 @@
 class_name Player extends CharacterBody2D
 
+signal picked_up
+signal threw
+
 const MAX_HOLDING_SPEED := 50.0
 const MAX_WALKING_SPEED := 80.0
 const MAX_RUNNING_SPEED := 200.0
@@ -103,13 +106,16 @@ func grab(node: Prop) -> void:
 	node.pick_up(grabber)
 	velocity = Vector2.ZERO
 	play_sound("pickup")
+	picked_up.emit(node)
 
 func throw() -> void:
 	if holding is not Prop: return
 	
 	holding.throw(last_direction)
+	threw.emit(holding)
 	holding = null
 	play_sound("throw")
+	
 
 func get_speed() -> float:
 	if holding: return MAX_HOLDING_SPEED

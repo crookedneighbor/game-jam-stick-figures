@@ -13,27 +13,20 @@ func _ready() -> void:
 
 func _on_body_entered(_body: Node2D) -> void:
 	talking = true
+	label.text = ""
+	animation_player.play("show")
 	
 	for line in lines:
-		if not talking:
-			return
 		label.text = line
-		animation_player.play("show")
-		await get_tree().create_timer(2.5).timeout
-		if not talking:
-			return
-		animation_player.play_backwards("show")
-		await animation_player.animation_finished
-	
-	label.text = ""
+		await get_tree().create_timer(1).timeout
 	
 	
 func _on_body_exited(_body: Node2D) -> void:
 	talking = false
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(2.5).timeout
 	
 	if !animation_player.is_playing():
 		animation_player.play_backwards("show")
 
-func update_dialog(val: String) -> void:
-	label.text = val
+func update_dialog(val: PackedStringArray) -> void:
+	lines = val

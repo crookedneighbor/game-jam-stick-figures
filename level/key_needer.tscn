@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cwd47v5r7wbs4"]
+
+[ext_resource type="Script" uid="uid://73aog0uvcro5" path="res://level/key_needer.gd" id="1_bx7ld"]
+[ext_resource type="FontFile" uid="uid://ca42po1tw47i8" path="res://assets/fonts/Undead Pixel Light 8/Undead Pixel 8.ttf" id="2_x8dsu"]
+
+[node name="KeyNeeder" type="Area2D" unique_id=787647316]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_bx7ld")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1295597922]
+visible = false
+offset_left = -64.0
+offset_right = 80.0
+offset_bottom = 24.0
+theme_override_fonts/normal_font = ExtResource("2_x8dsu")
+theme_override_font_sizes/normal_font_size = 8
+text = "Can't forget the letter!"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
