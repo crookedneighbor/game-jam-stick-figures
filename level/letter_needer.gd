@@ -4,7 +4,6 @@ extends Area2D
 
 var active := true
 
-
 func _on_body_entered(body: Node2D) -> void:
 	if body is LetterProp:
 		active = false

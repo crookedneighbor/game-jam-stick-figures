@@ -16,6 +16,7 @@ signal task_acknowledged
 
 @onready var title: RichTextLabel = $Title
 @onready var text: RichTextLabel = $Text
+@onready var touch_screen_button: TouchScreenButton = $TouchScreenButton
 
 func _ready() -> void:
 	title.text = title_text
